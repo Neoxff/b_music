@@ -46,6 +46,16 @@
   --cover-text:       rgba(255,255,255,.85);     /* texte sur pochette     */
   --accent-border:    rgba(232,163,61,.55);      /* bordure accentSearch   */
 
+  /* ── Tailles des composants réutilisables (section 1.4) ─────── */
+  --size-38:      38px;    /* chip — hauteur imposée par la maquette */
+  --size-44:      44px;    /* cible tactile minimale / bouton rond   */
+  --size-48:      48px;    /* champ de recherche, onglets, pochette  */
+  --size-56:      56px;    /* bouton rond précédent / suivant        */
+  --size-64:      64px;    /* bouton rond lecture (vitrine widgets)  */
+  --size-76:      76px;    /* bouton rond pause accent               */
+  --size-420:     420px;   /* mini-lecteur (widgets)                 */
+  --radius-toast: 20px;    /* toast                                  */
+
   /* Ombres */
   --shadow-cover: inset 0 1px 0 rgba(255,255,255,.15), 0 6px 16px rgba(0,0,0,.35);
   --shadow-knob:  0 3px 10px rgba(0,0,0,.45);
