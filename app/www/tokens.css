@@ -45,6 +45,7 @@
   --vol-bg:           rgba(255,255,255,.22);     /* rail de volume         */
   --cover-text:       rgba(255,255,255,.85);     /* texte sur pochette     */
   --accent-border:    rgba(232,163,61,.55);      /* bordure accentSearch   */
+  --img-outline:      rgba(255,255,255,.12);     /* contour neutre images  */
 
   /* ── Tailles des composants réutilisables (section 1.4) ─────── */
   --size-38:      38px;    /* chip — hauteur imposée par la maquette */

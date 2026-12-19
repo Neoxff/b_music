@@ -249,6 +249,14 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 .tabbar button{min-width:var(--size-48);height:var(--size-48);border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:var(--text-sm);font-weight:var(--weight-semibold)}
 .tabbar button[aria-current="page"]{background:var(--accent-bg);color:var(--on-accent)}
 
+/* ── Finition (make-interfaces-feel-better) ──────────────────────────
+   Chiffres stables, retour à la ligne équilibré, contour neutre des
+   images. Aucune couleur/rayon/ombre/verre codé en dur : tokens only. */
+#timeCur,#timeDur,#queueSummary,.t-time{font-variant-numeric:tabular-nums}
+h1,h2{text-wrap:balance}
+.t-artist,.card p{text-wrap:pretty}
+.cover,img.cv{outline:1px solid var(--img-outline);outline-offset:-1px}
+
 /* ══ ANIMATIONS FLUIDES — section 1.6 ═══════════════════════════════
    Animations CSS réelles et visibles. Durées, easings, distances et
    échelles viennent exclusivement de tokens.css (aucune valeur codée
