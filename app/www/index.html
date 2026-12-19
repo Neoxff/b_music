@@ -103,6 +103,51 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 .icon-btn[aria-pressed="true"]{color:var(--accent)}
 .search-input{flex:1;min-width:0;background:none;border:0;outline:none;color:inherit;font:inherit;font-size:14px}
 .search-input::placeholder{color:var(--text-3)}
+
+/* ── Habilillage du contenu généré par app.js (CSS ciblé uniquement) ──
+   Ne vise que l'innerHTML écrit par app.js : #homeGrid, #playlistList,
+   #albumTracks, #searchResults, #queueNow. Le balisage statique des
+   maquettes et les snapshots de lecture (#seek*, #vol*, #time*) intact. */
+/* 1. Pochettes illustrées des cartes générées (#homeGrid) */
+#homeGrid .card .cover{
+  background-size:cover !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  font-size:0 !important
+}
+#homeGrid .card:nth-child(1) .cover,
+#homeGrid .card:nth-child(5) .cover{background-image:url("assets/ambre.svg") !important}
+#homeGrid .card:nth-child(2) .cover,
+#homeGrid .card:nth-child(6) .cover{background-image:url("assets/marees.svg") !important}
+#homeGrid .card:nth-child(3) .cover{background-image:url("assets/velours.svg") !important}
+#homeGrid .card:nth-child(4) .cover{background-image:url("assets/horizons.svg") !important}
+/* 2. Pochettes des lignes de piste générées */
+:is(#albumTracks,#searchResults,#queueNow) .track{grid-template-columns:44px 1fr 5ch 44px}
+:is(#albumTracks,#searchResults,#queueNow) .track > span:first-child{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:13px;flex:none;font-size:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 16px rgba(0,0,0,.35);
+  background-size:cover;background-position:center;background-repeat:no-repeat
+}
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(1) > span:first-child,
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(5) > span:first-child{background-image:url("assets/marees.svg")}
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(2) > span:first-child,
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(6) > span:first-child{background-image:url("assets/velours.svg")}
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(3) > span:first-child{background-image:url("assets/ambre.svg")}
+:is(#albumTracks,#searchResults,#queueNow) .track:nth-of-type(4) > span:first-child{background-image:url("assets/horizons.svg")}
+#albumTracks .track[aria-current="true"] > span:first-child svg,
+#queueNow .track[aria-current="true"] > span:first-child svg{display:none}
+/* 3. Playlists générées (#playlistList) */
+#playlistList a::before{
+  content:"";width:48px;height:48px;border-radius:15px;flex:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 16px rgba(0,0,0,.35);
+  background-size:cover;background-position:center;background-repeat:no-repeat
+}
+#playlistList a::after{content:"♥";color:var(--text-3);font-size:18px;margin-left:auto}
+#playlistList a:nth-child(1)::before{background-image:url("assets/horizons.svg")}
+#playlistList a:nth-child(2)::before{background-image:url("assets/marees.svg")}
+#playlistList a:nth-child(4)::before{background-image:url("assets/ambre.svg")}
+#playlistList a:nth-child(5)::before{background-image:url("assets/velours.svg")}
 </style>
 </head>
 <body>
