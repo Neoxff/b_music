@@ -149,6 +149,19 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 #playlistList a:nth-child(4)::before{background-image:url("assets/maquette/ambre.svg")}
 #playlistList a:nth-child(5)::before{background-image:url("assets/maquette/velours.svg")}
 
+/* ── Écran Accueil — conformité section 1.2 (390×844) ───────────
+   Clamp du contenu injecté par app.js : seules les 3 premières
+   cartes de #homeGrid et les 2 premières lignes de #playlistList
+   sont affichées (valeurs maquette). Les éléments restent dans le
+   DOM avec leurs handlers — masquage visuel uniquement, aucun
+   comportement supprimé. Le clamp empêche la colonne de déborder
+   et libère la place de la pile du bas (mini-lecteur + tabbar),
+   qui reste entièrement dans le cadre 844px sans recouvrir. */
+#homeGrid > :nth-child(n+4){display:none}
+#playlistList > :nth-child(n+3){display:none}
+#homeGrid{height:147px;overflow:hidden;flex-shrink:0}
+#playlistList{height:128px;overflow:hidden;flex-shrink:0}
+
 /* ══ COMPOSANTS RÉUTILISABLES — section 1.4 ═══════════════════════
    Classes canoniques. Hooks app.js intacts (.g/.gb/.ib/.chip/.track,
    .bar/.fill/.knob/.icon-btn, IDs, data-*, aria-*).
