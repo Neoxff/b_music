@@ -23,6 +23,37 @@
   --app-bg: radial-gradient(70% 38% at 8% 0, rgba(232,163,61,.17) 0, transparent 65%),
             radial-gradient(60% 40% at 100% 100%, rgba(110,125,170,.15) 0, transparent 65%), #101114;
 
+  /* ── Tokens complémentaires (centralisation des maquettes) ── */
+  /* Rayons */
+  --radius-focus:         8px;     /* :focus-visible                    */
+  --radius-cover-small:   13px;    /* mini-pochettes de piste           */
+  --radius-playlist-cover:15px;    /* pochette de ligne playlist        */
+  --radius-cover-mini:    16px;    /* mini-pochette lecteur / widgets   */
+  --radius-track:         18px;    /* lignes de piste / file            */
+  --radius-playlist:      20px;    /* lignes playlist / vignettes       */
+  --radius-cover:         22px;    /* pochettes récentes                */
+  --radius-mini-player:   26px;    /* mini-lecteur                      */
+  --radius-card:          30px;    /* carte « Reprendre »               */
+  --radius-round:         50%;     /* boutons ronds                     */
+  /* --radius-pill (999px) already defined below — reused for chips/barres */
+
+  /* Couleurs et verre */
+  --white:            #fff;                      /* curseurs de barre      */
+  --glass-fallback:   #151616;                   /* repli sans backdrop    */
+  --glass-hover:      rgba(255,255,255,.16);     /* survol lignes playlist */
+  --glass-hover-soft: rgba(255,255,255,.12);     /* survol boutons piste   */
+  --vol-bg:           rgba(255,255,255,.22);     /* rail de volume         */
+  --cover-text:       rgba(255,255,255,.85);     /* texte sur pochette     */
+  --accent-border:    rgba(232,163,61,.55);      /* bordure accentSearch   */
+
+  /* Ombres */
+  --shadow-cover: inset 0 1px 0 rgba(255,255,255,.15), 0 6px 16px rgba(0,0,0,.35);
+  --shadow-knob:  0 3px 10px rgba(0,0,0,.45);
+
+  /* Disque en mouvement */
+  --disc-blur:    blur(70px) saturate(1.3);
+  --disc-opacity: .45;
+
   /* ── Anciens tokens — conservés (compatibilité) ───────────── */
   --bg-base:        #121212;   /* fond application                     */
   --bg-elevated:    #181818;   /* sidebar, barre de lecture, panneaux  */
