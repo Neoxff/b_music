@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 512 512"
+   width="512"
+   height="512"
+   version="1.1"
+   id="svg34"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs22">
+    <linearGradient
+       id="w0"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#5fd3c8"
+         id="stop2" />
+      <stop
+         offset="1"
+         stop-color="#1c6f7a"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="w1"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#3fa6c9"
+         id="stop7" />
+      <stop
+         offset="1"
+         stop-color="#1d4f80"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="w2"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#2e6fb0"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#16335e"
+         id="stop14" />
+    </linearGradient>
+    <linearGradient
+       id="w3"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#244b87"
+         id="stop17" />
+      <stop
+         offset="1"
+         stop-color="#101a3a"
+         id="stop19" />
+    </linearGradient>
+  </defs>
+  <rect
+     width="512"
+     height="512"
+     fill="#15161a"
+     id="rect24" />
+  <path
+     d="M0 200 C128 140 256 260 384 180 S512 230 512 230 V512 H0Z"
+     fill="url(#w0)"
+     opacity=".9"
+     id="path26" />
+  <path
+     d="M0 270 C128 210 256 330 384 250 S512 300 512 300 V512 H0Z"
+     fill="url(#w1)"
+     opacity=".8"
+     id="path28" />
+  <path
+     d="M0 340 C128 280 256 400 384 320 S512 370 512 370 V512 H0Z"
+     fill="url(#w2)"
+     opacity=".9"
+     id="path30" />
+  <path
+     d="M0 410 C128 350 256 470 384 390 S512 440 512 440 V512 H0Z"
+     fill="url(#w3)"
+     opacity=".10"
+     id="path32" />
+</svg>
