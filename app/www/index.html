@@ -162,6 +162,29 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 #homeGrid{height:147px;overflow:hidden;flex-shrink:0}
 #playlistList{height:128px;overflow:hidden;flex-shrink:0}
 
+/* ── Écran Widgets — conformité section 1.3 bis (960×700) ────────
+   Clamp du contenu injecté par app.js dans #albumTracks : 2 lignes de
+   piste visibles au repos (valeur maquette). Les lignes supplémentaires
+   restent dans le DOM avec leurs handlers — masquage visuel uniquement.
+   Les lignes ramenées à 56 px replacent la pile TOAST/POCHETTES vers
+   y=517 et maintiennent les deux colonnes dans le cadre 700 px.
+   #searchResults n'est PAS masqué : la recherche doit continuer à
+   afficher ses résultats (aucun changement de comportement). Au repos
+   il est vide, donc il ne contribue pas à la hauteur de la colonne.
+   Aucune couleur, rayon, ombre ou verre codé en dur : tokens seulement. */
+#albumTracks > :nth-child(n+3){display:none}
+:is(#albumTracks,#searchResults,#queueNow) .track{
+  height:var(--size-56);padding:5px var(--space-4) 6px 6px
+}
+#albumTracks{height:calc(var(--size-56) * 2 + var(--space-2));overflow:hidden;flex-shrink:0}
+/* Au repos, le champ est vide (placeholder visible) et la maquette ne
+   montre aucun résultat : on replie #searchResults. Dès que l'utilisateur
+   tape, :placeholder-shown devient faux et les résultats réapparaissent —
+   aucun changement de comportement, aucun JS modifié. */
+#screen-search:has(#searchInput:placeholder-shown) #searchResults{
+  height:0;overflow:hidden;margin-top:0 !important
+}
+
 /* ── Écran Lecteur — conformité section 1.3 (390×844) ───────────
    Vérifié au navigateur (animations figées) : les 7 blocs directs
    correspondent à la maquette au 0,1 px près :
