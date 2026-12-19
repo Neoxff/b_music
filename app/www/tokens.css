@@ -113,6 +113,23 @@
   --motion-slow: 250ms;                 /* transitions de panneau   */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
+  /* ── Mouvement — animations fluides (section 1.6) ──────────────
+     Les tokens --motion-fast/base/slow et le bloc reduced-motion
+     historique ci-dessous restent inchangés.                       */
+  --spin-duration:         14s;    /* rotation continue du disque        */
+  --screen-enter-duration: 300ms;  /* entrée d'écran (bascule display)   */
+  --toast-duration:        250ms;  /* apparition du toast                */
+  --stagger-step:          60ms;   /* décalage cartes / lignes           */
+  --lift-distance:         4px;    /* survol : léger soulèvement         */
+  --rise-distance:         14px;   /* entrée : distance de montée        */
+  --glow-shift:            10px;   /* halo : dérive                      */
+  --glow-scale:            1.06;   /* halo : respiration                 */
+  --hover-scale:           1.04;   /* survol des boutons ronds           */
+  --press-scale:           0.96;   /* enfoncement à l'activation         */
+  --enter-scale:           0.98;   /* échelle à l'entrée d'écran         */
+  --ease-spring:           cubic-bezier(.34, 1.56, .64, 1);
+  --ease-smooth:           cubic-bezier(.22, .61, .36, 1);
+
   --target-min: 40px;                   /* 44px recommandé au doigt */
 
   --sidebar-w:      240px;
@@ -123,4 +140,22 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-base: 0ms; --motion-slow: 0ms; }
+}
+
+/* Repli mouvement — nouveaux tokens ramenés à zéro. Le bloc historique
+   ci-dessus n'est pas modifié ; celui-ci s'y ajoute. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spin-duration:         0s;
+    --screen-enter-duration: 0ms;
+    --toast-duration:        0ms;
+    --stagger-step:          0ms;
+    --lift-distance:         0px;
+    --rise-distance:         0px;
+    --glow-shift:            0px;
+    --glow-scale:            1;
+    --hover-scale:           1;
+    --press-scale:           1;
+    --enter-scale:           1;
+  }
 }

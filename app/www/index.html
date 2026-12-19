@@ -202,6 +202,165 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 .tabbar{border-radius:var(--radius-pill);padding:6px;gap:4px;display:flex;align-items:center;background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:var(--glass-border);box-shadow:var(--glass-shadow)}
 .tabbar button{min-width:var(--size-48);height:var(--size-48);border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:var(--text-sm);font-weight:var(--weight-semibold)}
 .tabbar button[aria-current="page"]{background:var(--accent-bg);color:var(--on-accent)}
+
+/* ══ ANIMATIONS FLUIDES — section 1.6 ═══════════════════════════════
+   Animations CSS réelles et visibles. Durées, easings, distances et
+   échelles viennent exclusivement de tokens.css (aucune valeur codée
+   en dur : ni couleur, ni rayon, ni ombre, ni verre).
+   Repli : le bloc prefers-reduced-motion en fin de section coupe TOUTES
+   ces animations/transitions ; le <source> poster.png reste actif.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 1. Disque en rotation continue — accueil 180 px et lecteur 330 px */
+img[src*="disc.webp"]{
+  transform-origin:center;
+  will-change:transform;
+  animation:disc-spin var(--spin-duration) linear infinite
+}
+@keyframes disc-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* 2. Halo flouté du lecteur — va-et-vient lent (classe dédiée ajoutée
+   sans retirer les inline styles de la maquette) */
+.disc-halo{
+  transform-origin:center;
+  will-change:transform;
+  animation:glow-drift var(--spin-duration) var(--ease-smooth) infinite alternate
+}
+@keyframes glow-drift{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(var(--glow-shift),calc(-1 * var(--glow-shift))) scale(var(--glow-scale))}
+}
+
+/* 3. Entrée des écrans — rejouée à chaque bascule display:none → block.
+   fill-mode backwards : l'état final redevient le CSS normal, donc les
+   :hover restent actifs après l'entrée. */
+.screen.visible{
+  animation:screen-in var(--screen-enter-duration) var(--ease-smooth) backwards
+}
+@keyframes screen-in{
+  from{opacity:0;transform:translateY(var(--rise-distance)) scale(var(--enter-scale))}
+  to{opacity:1;transform:none}
+}
+
+/* 4. Apparition en cascade (stagger) des cartes et lignes générées.
+   Les !important ciblés des pochettes restent intacts (section précédente). */
+#homeGrid > *,
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > *{
+  animation:rise-in var(--motion-slow) var(--ease-smooth) backwards
+}
+#homeGrid > :nth-child(1),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(1){animation-delay:calc(var(--stagger-step) * 0)}
+#homeGrid > :nth-child(2),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(2){animation-delay:calc(var(--stagger-step) * 1)}
+#homeGrid > :nth-child(3),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(3){animation-delay:calc(var(--stagger-step) * 2)}
+#homeGrid > :nth-child(4),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(4){animation-delay:calc(var(--stagger-step) * 3)}
+#homeGrid > :nth-child(5),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(5){animation-delay:calc(var(--stagger-step) * 4)}
+#homeGrid > :nth-child(6),
+:is(#albumTracks,#searchResults,#queueList,#queueNow) > :nth-child(6){animation-delay:calc(var(--stagger-step) * 5)}
+@keyframes rise-in{
+  from{opacity:0;transform:translateY(var(--lift-distance))}
+  to{opacity:1;transform:none}
+}
+
+/* 5. Micro-interactions — transform:none au repos, la maquette ne bouge pas */
+.round,
+.chip,
+.nav-item,
+.card,
+.track-row,
+.track{
+  transform:none;
+  transition:transform var(--motion-fast) var(--ease-spring)
+}
+.play-fab{
+  transform:none;
+  transition:opacity var(--motion-base),transform var(--motion-fast) var(--ease-spring)
+}
+.round:not([aria-pressed="true"]):hover,
+.play-fab:hover{transform:scale(var(--hover-scale))}
+.chip:not([aria-pressed="true"]):hover,
+.nav-item:not([aria-current]):hover,
+.card:hover,
+.track-row:not([aria-current="true"]):hover,
+.track:not([aria-current="true"]):hover{
+  transform:translateY(calc(-1 * var(--lift-distance)))
+}
+.round:active,
+.chip:active,
+.nav-item:active,
+.card:active,
+.track-row:active,
+.track:active,
+.play-fab:active{transform:scale(var(--press-scale))}
+/* États actifs préservés : ni soulèvement ni enfoncement */
+.chip[aria-pressed="true"]:hover,
+.chip[aria-pressed="true"]:active,
+.nav-item[aria-current]:hover,
+.nav-item[aria-current]:active,
+.track[aria-current="true"]:hover,
+.track[aria-current="true"]:active,
+.track-row[aria-current="true"]:hover,
+.track-row[aria-current="true"]:active{transform:none}
+
+/* 6. Pulse du bouton lecture/pause au survol uniquement (une seule fois) */
+.round-accent:hover{animation:play-pulse var(--motion-slow) var(--ease-spring) 1}
+@keyframes play-pulse{
+  from{transform:scale(1)}
+  50%{transform:scale(var(--hover-scale))}
+  to{transform:scale(1)}
+}
+
+/* 7. Sliders — lissage des largeurs/positions écrites par app.js
+   (pas de !important : les valeurs inline restent pilotes) */
+.fill,
+#seekFill,
+#volFill{transition:width var(--motion-base) var(--ease-smooth)}
+.knob,
+#seekKnob,
+#volKnob{transition:left var(--motion-base) var(--ease-smooth),right var(--motion-base) var(--ease-smooth)}
+
+/* 8. Toast — aucune logique JS inventée, style uniquement si non masqué */
+#toast:not([hidden]){animation:toast-in var(--toast-duration) var(--ease-smooth) backwards}
+@keyframes toast-in{
+  from{opacity:0;transform:translateY(var(--rise-distance)) scale(var(--enter-scale))}
+  to{opacity:1;transform:none}
+}
+
+/* 9. Repli accessibilité — prefers-reduced-motion désactive TOUT.
+   Le <source media="(prefers-reduced-motion: reduce)"> poster.png
+   continue de s'appliquer ; le disque ne tourne plus. */
+@media (prefers-reduced-motion: reduce){
+  img[src*="disc.webp"],
+  .disc-halo,
+  .screen.visible,
+  #homeGrid > *,
+  :is(#albumTracks,#searchResults,#queueList,#queueNow) > *,
+  .round,
+  .chip,
+  .nav-item,
+  .card,
+  .track-row,
+  .track,
+  .play-fab,
+  .round-accent:hover,
+  .fill,
+  #seekFill,
+  #volFill,
+  .knob,
+  #seekKnob,
+  #volKnob,
+  #toast:not([hidden]){
+    animation:none !important;
+    transition:none !important;
+    will-change:auto !important
+  }
+}
 </style>
 </head>
 <body>
@@ -227,7 +386,7 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
        ═══════════════════════════════════════════════════════════ -->
   <section class="screen" id="screen-album" aria-label="Lecteur">
     <div class="bg col" style="width:390px;height:844px;padding:48px 24px 34px;gap:18px">
-      <img src="assets/maquette/ambre.svg" width="360" height="360" style="position:absolute;left:15px;top:90px;filter:var(--disc-blur);opacity:var(--disc-opacity);border-radius:var(--radius-round)" alt="">
+      <img class="disc-halo" src="assets/maquette/ambre.svg" width="360" height="360" style="position:absolute;left:15px;top:90px;filter:var(--disc-blur);opacity:var(--disc-opacity);border-radius:var(--radius-round)" alt="">
       <div class="row" style="justify-content:space-between;position:relative"><button class="ib g icon-btn round round-44 round-glass" aria-label="Réduire" data-screen="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><div class="t2" style="font-size:12px;font-weight:600;letter-spacing:.12em">EN ÉCOUTE</div><button class="ib g icon-btn round round-44 round-glass" aria-label="File d’attente" data-screen="queue"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"></path></svg></button></div>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maquette/poster.png"><img src="assets/maquette/disc.webp" width="330" height="330" style="display:block;flex:none" alt="Disque vinyle en verre qui tourne"></picture></div>
       <div class="row" style="position:relative"><div style="flex:1"><h1 style="font-size:24px;font-weight:700">Nuit d’ambre</h1><div class="t2" style="font-size:15px;margin-top:2px">Lune Sauvage · Horizons</div></div><button id="likeBtn" class="ib g icon-btn round round-44 round-glass" aria-label="Favori" aria-pressed="false" style="color:var(--accent)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg></button></div>
