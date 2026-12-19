@@ -162,6 +162,16 @@ button:focus-visible,.bar:focus-visible{outline:2px solid var(--accent);outline-
 #homeGrid{height:147px;overflow:hidden;flex-shrink:0}
 #playlistList{height:128px;overflow:hidden;flex-shrink:0}
 
+/* ── Écran Lecteur — conformité section 1.3 (390×844) ───────────
+   Vérifié au navigateur (animations figées) : les 7 blocs directs
+   correspondent à la maquette au 0,1 px près :
+   halo 15,90/360x360 op .45 ; haut 24,48/342x44 ; disque 24,110/342x410
+   (img 330x330 centrée en 195,315) ; titre 24,538/342x54 ; progression
+   24,610/342x36 ; commandes 24,664/342x76 ; volume 24,758/342x52.
+   Boutons 44/56/76, piste 10px, remplissage 8px, curseur 20px, volume 6px.
+   Écarts dynamiques non corrigeables sans changer app.js : les temps
+   (2:00 / 3:34 au lieu de 1:32 / −2:08) et les remplissages sont calculés
+   par la lecture en cours ; seul l'apparence statique est figée ici. */
 /* ══ COMPOSANTS RÉUTILISABLES — section 1.4 ═══════════════════════
    Classes canoniques. Hooks app.js intacts (.g/.gb/.ib/.chip/.track,
    .bar/.fill/.knob/.icon-btn, IDs, data-*, aria-*).
